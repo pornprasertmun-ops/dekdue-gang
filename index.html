@@ -7,101 +7,85 @@
 <title>DEKDUE GANG</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap');
-:root{color-scheme:dark;--bg:#080510;--panel:rgba(13,9,25,.88);--panel2:rgba(22,13,39,.82);--line:rgba(190,125,255,.27);--purple:#b45cff;--purple2:#792bdb;--pink:#ed5cff;--muted:#b7a9c9;--green:#39e6a2;--red:#ff547b;--shadow:0 0 24px rgba(157,65,255,.16),inset 0 0 22px rgba(145,59,255,.045)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:#080510;color:#f8f1ff;font:15px 'Prompt',system-ui,sans-serif;background-image:linear-gradient(90deg,rgba(7,4,14,.16),rgba(8,4,17,.30)),url('gothic-background.jpg');background-size:cover;background-position:center center;background-attachment:fixed}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 12%,rgba(162,57,255,.16),transparent 38%),radial-gradient(ellipse at 5% 75%,rgba(116,32,211,.12),transparent 35%);z-index:-1}
-button,input,select{font:inherit}
-button{border:1px solid rgba(216,151,255,.48);border-radius:12px;background:linear-gradient(135deg,#9a36ed,#5a18a9);color:white;padding:10px 16px;font-weight:600;cursor:pointer;box-shadow:0 0 16px rgba(160,62,255,.25);transition:.18s}
-button:hover{filter:brightness(1.18);transform:translateY(-1px);box-shadow:0 0 23px rgba(183,93,255,.42)}
-button:disabled{opacity:.55;cursor:wait;transform:none}
-button.secondary{background:rgba(40,24,61,.8);color:#eee0ff;border-color:rgba(177,129,224,.35);box-shadow:none}
-button.danger{background:linear-gradient(135deg,#a51f58,#58132f);border-color:#e44c91;color:#fff0f7}
-input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(175,119,224,.35);background:rgba(7,4,16,.88);color:#fff;outline:none;min-width:0}
-input:focus,select:focus{border-color:#c879ff;box-shadow:0 0 0 3px rgba(172,83,255,.14),0 0 18px rgba(166,68,255,.16)}
-input::placeholder{color:#8e7b9f}
-label{display:block;color:#c7b5dc;font-size:12px;margin:12px 0 6px}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(22px,3vw,34px);letter-spacing:.04em;margin:0}
-h2{font-size:24px;margin-bottom:7px}
-h3{font-size:17px;margin-bottom:14px}
-.wrap{width:min(1500px,100%);margin:auto;padding:22px 26px 50px}
-.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 18px;margin-bottom:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(110deg,rgba(12,7,23,.92),rgba(29,12,48,.82));box-shadow:var(--shadow);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:16px;min-width:0}
-.brand-logo{width:clamp(145px,19vw,235px);height:auto;max-height:82px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(176,75,255,.65))}
-.sub,.muted{color:var(--muted);font-size:12px}
+:root{color-scheme:dark;--bg:#08040f;--panel:rgba(10,7,19,.91);--line:rgba(207,163,255,.34);--purple:#c16aff;--purple2:#761ce0;--pink:#f04bd7;--muted:#b8abc9;--green:#24e5a0;--red:#ff5579;--shadow:0 0 26px rgba(155,54,255,.22),inset 0 0 24px rgba(145,59,255,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:#08040f url('gothic-background.jpg') center/cover fixed no-repeat;color:#fbf5ff;font:15px 'Prompt',system-ui,sans-serif}
+body:has(#login:not(.hidden)){background-image:url('login-background.png');background-position:center center;background-size:cover}\nbody:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,2,12,.28),rgba(7,3,15,.45)),radial-gradient(ellipse at 75% 15%,rgba(166,55,255,.2),transparent 42%)}
+button,input,select{font:inherit}button{border:1px solid rgba(218,159,255,.55);border-radius:12px;background:linear-gradient(135deg,#9d35f2,#5a16ae);color:white;padding:10px 16px;font-weight:600;cursor:pointer;box-shadow:0 0 16px rgba(160,62,255,.28);transition:.18s}
+button:hover{filter:brightness(1.18);transform:translateY(-1px);box-shadow:0 0 24px rgba(183,93,255,.48)}button:disabled{opacity:.55;cursor:wait;transform:none}
+button.secondary{background:rgba(36,20,57,.88);color:#f0e2ff;border-color:rgba(177,129,224,.4);box-shadow:none}button.danger{background:linear-gradient(135deg,#a51f58,#58132f);border-color:#e44c91;color:#fff0f7}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(175,119,224,.4);background:rgba(5,3,13,.92);color:#fff;outline:none;min-width:0}
+input:focus,select:focus{border-color:#d28cff;box-shadow:0 0 0 3px rgba(172,83,255,.16),0 0 18px rgba(166,68,255,.2)}input::placeholder{color:#8e7b9f}
+label{display:block;color:#d2c0e5;font-size:12px;margin:12px 0 6px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:.04em;margin:0}h2{font-size:25px;margin-bottom:7px}h3{font-size:17px;margin-bottom:14px}
+.hidden{display:none!important}.muted,.sub{color:var(--muted);font-size:12px}
+.wrap{width:min(1800px,100%);margin:auto;padding:20px 24px 38px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;margin:0 0 18px 292px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(100deg,rgba(12,7,23,.94),rgba(26,10,43,.86));box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}.brand-logo{width:clamp(145px,19vw,220px);height:auto;max-height:76px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(176,75,255,.65))}
 .head-right{display:flex;align-items:center;gap:10px}
-.login{width:min(510px,100%);max-width:510px;min-height:520px;margin:5vh auto 0;padding:34px 38px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(13,7,25,.94),rgba(28,11,47,.88));border:1px solid rgba(194,126,255,.55);border-radius:25px;box-shadow:0 0 0 1px rgba(143,67,226,.15),0 0 50px rgba(141,43,255,.28),inset 0 0 35px rgba(152,58,255,.1);backdrop-filter:blur(16px)}
-.login:before,.panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,rgba(214,160,255,.09),transparent 24%,transparent 76%,rgba(176,83,255,.08))}
-.login .brand-logo{width:min(330px,90%);max-height:150px;margin:0 auto 10px}
-.login-art{font-size:12px;letter-spacing:.28em;color:#c98cff;text-shadow:0 0 12px #a94cff;margin:2px 0 20px}
-.login h2{font-size:25px;text-shadow:0 0 18px rgba(195,104,255,.55)}
-.login p{color:#c6b4d9}
-.login label{text-align:left}
-.login input{padding:15px}
-.password-wrap{position:relative}
-.password-wrap input{padding-right:52px}
+#login{width:min(520px,100%);margin:5vh 6vw 5vh auto;padding:34px 38px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(10,5,21,.94),rgba(22,8,39,.89));border:1px solid rgba(204,139,255,.68);border-radius:22px;box-shadow:0 0 0 1px rgba(143,67,226,.2),0 0 58px rgba(141,43,255,.4),inset 0 0 38px rgba(152,58,255,.12);backdrop-filter:blur(13px)}
+#login:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,rgba(214,160,255,.1),transparent 24%,transparent 76%,rgba(176,83,255,.1))}
+#login>*{position:relative}#login .brand-logo{width:min(330px,90%);max-height:150px;margin:0 auto 10px}
+.login-art{font-size:12px;letter-spacing:.28em;color:#d2a0ff;text-shadow:0 0 12px #a94cff;margin:2px 0 20px}
+#login h2{text-shadow:0 0 18px rgba(195,104,255,.6)}#login p{color:#c6b4d9}#login label{text-align:left}#login input,#login select{padding:14px}
+.password-wrap{position:relative}.password-wrap input{padding-right:52px!important}
 #togglePassword{position:absolute;right:6px;top:6px;width:40px;height:40px;padding:0;background:transparent;border:0;box-shadow:none;color:#d8b5ff}
 #loginBtn{width:100%;margin-top:20px;padding:14px;font-size:16px;border-radius:13px}
-.login .hint{text-align:left;margin-top:22px}
-.hidden{display:none!important}
-.panel,.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(15,9,27,.94),rgba(22,12,38,.88));border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
-.panel>*{position:relative}
-.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.toolbar>div{min-width:0}
-#app{animation:appear .35s ease}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.welcome-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;padding:18px 21px;border:1px solid rgba(193,128,255,.38);border-radius:17px;background:linear-gradient(100deg,rgba(27,12,45,.94),rgba(10,7,20,.88));box-shadow:var(--shadow)}
-.welcome-panel .eyebrow{color:#c58cff;font-size:11px;letter-spacing:.18em}
-#cycleSelect{max-width:270px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
-.stat{margin:0;padding:19px;min-height:116px}
-.stat:after{content:"";position:absolute;width:110px;height:110px;right:-35px;bottom:-55px;border-radius:50%;background:rgba(165,70,255,.12);filter:blur(6px)}
-.stat b{display:block;font-size:clamp(22px,2.3vw,31px);margin-top:10px;position:relative;text-shadow:0 0 18px currentColor}
-.stat:nth-child(1){border-color:rgba(185,104,255,.5)}.stat:nth-child(2){border-color:rgba(50,224,159,.38)}.stat:nth-child(3){border-color:rgba(80,185,255,.35)}.stat:nth-child(4){border-color:rgba(255,77,128,.4)}
-.gold{color:#ce8aff}.green{color:var(--green)}.red{color:#ff7092}
-.section-title{display:flex;align-items:center;gap:10px}
-.section-title:before{content:"✦";color:#c37cff;text-shadow:0 0 12px #a64cff}
-#search{max-width:290px}
-.tablewrap{overflow:auto;border:1px solid rgba(166,119,211,.2);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px;background:rgba(5,3,12,.25)}
-th,td{text-align:left;padding:12px 11px;border-bottom:1px solid rgba(166,119,211,.17)}
-th{color:#c7a6e6;font-size:11px;letter-spacing:.04em;background:rgba(73,35,105,.2);white-space:nowrap}
-tbody tr:hover{background:rgba(145,67,215,.09)}
-tbody tr:last-child td{border-bottom:0}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:30px;font-size:11px;background:rgba(141,40,70,.25);border:1px solid rgba(255,82,126,.3);color:#ff9db6;white-space:nowrap}
-.pill.ok{background:rgba(20,126,85,.2);border-color:rgba(56,227,164,.3);color:#79f0c1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions button{font-size:12px;padding:8px 12px}
-hr{border:0;border-top:1px solid rgba(180,125,226,.2)}
-.toast{padding:10px 13px;border-radius:10px;background:rgba(88,42,122,.35);border:1px solid rgba(189,126,255,.25);margin:12px 0;display:none;white-space:pre-wrap;color:#f1ddff}
-.hint{font-size:11px;color:#9e8caf;line-height:1.7}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.admin-grid .panel{margin:0}
-.admin-tools{margin-top:18px}
-.admin-tools h3{color:#e9d5ff}
-.admin-tools .toolbar .actions{align-items:end}
-.login-foot{margin-top:30px;color:#a58bbd;font-size:11px}
-/* Login layout: keep the fantasy character visible on the left */
-.wrap:has(#login:not(.hidden)){min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:28px clamp(24px,7vw,110px)}
-.wrap:has(#login:not(.hidden)) .head{display:none}
-.wrap:has(#login:not(.hidden)) #login{margin:0;flex:0 1 510px}
-#adminName{display:block}
-#adminName{margin:0 0 8px;padding:13px 14px}
-@media(max-width:900px)
-{.wrap{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-grid{grid-template-columns:1fr}.head{padding:12px}.brand-logo{width:165px}}
-@media(max-width:560px){.wrap:has(#login:not(.hidden)){align-items:center;justify-content:center;padding:18px 12px}body{background-attachment:scroll;background-position:35% center}.wrap{padding:9px}.head{align-items:flex-start;flex-wrap:wrap}.brand-logo{width:145px}.head-right{width:100%;justify-content:flex-end}.login{margin:3vh 3px 0;padding:25px 20px;min-height:0}.login .brand-logo{width:245px}.welcome-panel{align-items:flex-start;flex-direction:column}.welcome-panel .toolbar{width:100%}#cycleSelect{max-width:none}.stats{gap:9px}.stat{padding:14px;min-height:102px}.stat b{font-size:21px}.panel{padding:14px}.toolbar{align-items:stretch}.toolbar>input,.toolbar>select{max-width:none!important}.actions{width:100%}.actions button{flex:1}.admin-grid .toolbar>div{width:100%}}
-@media print{body{background:#fff!important;color:#111!important}.wrap{width:100%;padding:0}.head,#login,#adminTools,#logout,.welcome-panel select,.actions,#search{display:none!important}.panel,.stat{background:#fff!important;color:#111!important;box-shadow:none!important;border:1px solid #bbb!important;break-inside:avoid}.muted,th{color:#444!important}th,td{border-color:#ddd!important}#app{display:block!important}.stats{grid-template-columns:repeat(4,1fr)}.stat b{color:#111!important}table{min-width:0!important;color:#111!important}.pill{color:#111!important;background:#eee!important;border:1px solid #aaa!important}}
+#login .hint{text-align:left;margin-top:22px}.login-foot{margin-top:28px;color:#a58bbd;font-size:11px}
+#app{animation:appear .35s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Gothic dashboard shell */
+.sidebar{position:fixed;z-index:5;left:max(12px,calc((100vw - 1750px)/2 + 12px));top:18px;bottom:18px;width:258px;padding:18px 14px;border:1px solid rgba(199,130,255,.52);border-radius:20px;background:linear-gradient(180deg,rgba(8,4,17,.96),rgba(17,7,31,.94));box-shadow:0 0 35px rgba(151,54,255,.28),inset 0 0 25px rgba(120,37,211,.12);backdrop-filter:blur(15px);display:flex;flex-direction:column}
+.sidebar .brand-logo{width:100%;max-height:160px;object-fit:contain;margin:4px auto 8px}
+.side-caption{text-align:center;color:#c18aff;font-size:11px;letter-spacing:.16em;margin-bottom:24px}
+.side-nav{display:grid;gap:8px}.side-nav a{display:flex;align-items:center;gap:13px;color:#e8dcf6;text-decoration:none;padding:13px 14px;border:1px solid transparent;border-radius:12px;transition:.18s}.side-nav a span{font-size:20px;width:24px;text-align:center;color:#d5a4ff}.side-nav a:hover,.side-nav a.active{background:linear-gradient(90deg,rgba(133,43,226,.42),rgba(61,22,96,.3));border-color:rgba(200,132,255,.58);box-shadow:0 0 18px rgba(162,61,255,.25)}
+.side-bottom{margin-top:auto;padding:14px 8px 4px;color:#b88ae2;text-align:center;font-size:12px;line-height:1.8}
+.dash-hero{height:156px;margin:0 0 17px 292px;padding:20px 26px;position:relative;overflow:hidden;border:1px solid rgba(199,139,255,.45);border-radius:18px;background:linear-gradient(90deg,rgba(12,5,24,.78),rgba(14,5,24,.18)),url('gothic-background.jpg') center 36%/cover;box-shadow:var(--shadow)}
+.dash-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,3,14,.12),transparent 55%,rgba(8,3,15,.35));pointer-events:none}
+.dash-hero-content{position:relative;z-index:1;max-width:650px}.dash-hero .eyebrow{color:#d29aff;font-size:11px;letter-spacing:.2em}.dash-hero h1{margin:6px 0;text-shadow:0 0 18px #9e46ff}.dash-hero p{margin:0;color:#e1d0f0}
+.dash-user{position:absolute;right:20px;top:18px;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid rgba(204,147,255,.45);border-radius:30px;background:rgba(10,5,19,.75);font-size:12px}
+.content{margin-left:292px}
+.welcome-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;padding:15px 19px;border:1px solid rgba(193,128,255,.38);border-radius:15px;background:linear-gradient(100deg,rgba(21,10,36,.95),rgba(10,7,20,.9));box-shadow:var(--shadow)}
+.welcome-panel .eyebrow{color:#c58cff;font-size:11px;letter-spacing:.16em}.welcome-panel b{font-size:18px}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.toolbar>div{min-width:0}#cycleSelect{max-width:270px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.stat,.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(12,7,22,.96),rgba(22,12,38,.91));border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.panel>*{position:relative}.stat{margin:0;padding:18px;min-height:112px}.stat:after{content:"";position:absolute;width:120px;height:120px;right:-38px;bottom:-62px;border-radius:50%;background:rgba(165,70,255,.16);filter:blur(7px)}
+.stat b{display:block;font-size:clamp(23px,2.3vw,32px);margin-top:8px;position:relative;text-shadow:0 0 18px currentColor}.stat:nth-child(1){border-color:rgba(185,104,255,.58)}.stat:nth-child(2){border-color:rgba(50,224,159,.48)}.stat:nth-child(3){border-color:rgba(255,77,128,.48)}
+.gold{color:#ce8aff}.green{color:var(--green)}.red{color:#ff7092}#paid{display:inline!important;font-size:13px!important;color:#7df2c2;margin-left:10px;text-shadow:none}
+.section-title{display:flex;align-items:center;gap:10px}.section-title:before{content:"✦";color:#c37cff;text-shadow:0 0 12px #a64cff}
+#search{max-width:310px}.tablewrap{overflow:auto;border:1px solid rgba(166,119,211,.26);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px;background:rgba(5,3,12,.32)}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(166,119,211,.19)}th{color:#d2b1f2;font-size:12px;letter-spacing:.04em;background:rgba(73,35,105,.27);white-space:nowrap}
+tbody tr:hover{background:rgba(145,67,215,.11)}tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:30px;font-size:11px;background:rgba(141,40,70,.25);border:1px solid rgba(255,82,126,.3);color:#ff9db6;white-space:nowrap}.pill.ok{background:rgba(20,126,85,.2);border-color:rgba(56,227,164,.3);color:#79f0c1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:12px;padding:8px 12px}
+hr{border:0;border-top:1px solid rgba(180,125,226,.2)}.toast{padding:10px 13px;border-radius:10px;background:rgba(88,42,122,.35);border:1px solid rgba(189,126,255,.25);margin:12px 0;display:none;white-space:pre-wrap;color:#f1ddff}
+.hint{font-size:11px;color:#9e8caf;line-height:1.7}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.admin-grid .panel{margin:0}.admin-tools{margin-top:17px}.admin-tools h3{color:#ead6ff}.admin-tools .toolbar .actions{align-items:end}
+.admin-tools{scroll-margin-top:20px}.member-panel{scroll-margin-top:20px}
+@media(max-width:1100px){.sidebar{width:220px}.head,.dash-hero{margin-left:244px}.content{margin-left:244px}.wrap{padding:14px}}
+@media(max-width:760px){body{background-attachment:scroll}.wrap{padding:10px}.sidebar{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:0 0 12px;padding:10px 12px;display:block}.sidebar .brand-logo{width:175px;max-height:75px;display:block}.side-caption{margin:0 0 9px}.side-nav{display:flex;overflow:auto;gap:6px}.side-nav a{white-space:nowrap;padding:9px 11px;font-size:12px}.side-nav a span{font-size:16px}.side-bottom{display:none}.head,.dash-hero,.content{margin-left:0}.head{margin-bottom:12px}.dash-hero{height:145px;padding:16px}.dash-user{right:10px;top:10px}.stats{gap:9px}.stat{padding:13px;min-height:100px}.stat b{font-size:22px}.admin-grid{grid-template-columns:1fr}.admin-grid .panel{grid-column:auto!important}}
+@media(max-width:520px){#login{margin:4vh auto;padding:25px 20px}.head{align-items:flex-start;flex-wrap:wrap}.head-right{width:100%;justify-content:flex-end}.welcome-panel{align-items:flex-start;flex-direction:column}.welcome-panel .toolbar{width:100%}#cycleSelect{max-width:none}.stats{grid-template-columns:1fr}.stat{min-height:86px}.toolbar{align-items:stretch}.toolbar>input,.toolbar>select{max-width:none!important}.actions{width:100%}.actions button{flex:1}.dash-user{position:relative;right:auto;top:auto;display:inline-flex;margin-top:10px}.dash-hero{height:auto;min-height:145px}.side-nav a{font-size:11px}}
+@media print{body{background:#fff!important;color:#111!important}.sidebar,.head,#login,#adminTools,#logout,.dash-hero,.welcome-panel select,.actions,#search{display:none!important}.wrap{width:100%;padding:0}.content{margin:0}.panel,.stat{background:#fff!important;color:#111!important;box-shadow:none!important;border:1px solid #bbb!important;break-inside:avoid}.muted,th{color:#444!important}th,td{border-color:#ddd!important}#app{display:block!important}.stats{grid-template-columns:repeat(3,1fr)}.stat b{color:#111!important}table{min-width:0!important;color:#111!important}.pill{color:#111!important;background:#eee!important;border:1px solid #aaa!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<aside class="sidebar" id="sidebar">
+ <img class="brand-logo" src="dekdue-gang-logo.png" alt="DEKDUE GANG">
+ <div class="side-caption">DARK FANTASY · DEKDUE GANG</div>
+ <nav class="side-nav">
+  <a class="active" href="#dashboard"><span>⌂</span>หน้าหลัก</a>
+  <a href="#adminTools"><span>♙</span>จัดการกองกลาง</a>
+  <a href="#memberPanel"><span>◷</span>ประวัติการชำระเงิน</a>
+  <a href="#adminTools"><span>⚙</span>เครื่องมือ Admin</a>
+  <a href="#adminTools"><span>☷</span>ตั้งค่าระบบ</a>
+ </nav>
+ <div class="side-bottom">DEKDUE GANG<br>ระบบจัดการเงินกองกลางแก๊ง</div>
+</aside>
 <header class="head">
- <div class="brand"><div><img class="brand-logo" src="dekdue-gang-logo.png" alt="DEKDUE GANG"><div class="sub">ระบบจัดการเงินกองกลางแก๊ง</div></div></div>
- <div class="head-right"><button id="printReport" class="secondary hidden" type="button">ดาวน์โหลดรายงาน PDF</button><button id="logout" class="secondary hidden" type="button">ออกจากระบบ</button></div>
+ <div class="brand"><div><div class="sub">DARK FANTASY GUILD MANAGEMENT</div><b>ระบบจัดการเงินกองกลางแก๊ง</b></div></div>
+ <div class="head-right"><button id="printReport" class="secondary hidden" type="button">▤ ดาวน์โหลดรายงาน PDF</button><button id="logout" class="secondary hidden" type="button">ออกจากระบบ</button></div>
 </header>
-<div id="login" class="panel login">
+<div id="login" class="panel">
  <img class="brand-logo" src="dekdue-gang-logo.png" alt="DEKDUE GANG">
  <div class="login-art">DARK FANTASY · GOTHIC REALM</div>
  <h2>เข้าสู่ระบบ</h2><p>ยินดีต้อนรับสู่ DEKDUE GANG</p>
@@ -115,52 +99,58 @@ hr{border:0;border-top:1px solid rgba(180,125,226,.2)}
  <div class="login-foot">✦ DEKDUE GANG ✦</div>
 </div>
 <main id="app" class="hidden">
- <section class="welcome-panel">
-  <div><div class="eyebrow">DARK FANTASY GUILD MANAGEMENT</div><b id="welcome">ภาพรวมกองกลาง</b><div class="muted" id="cycleTitle"></div></div>
-  <div class="toolbar"><label for="cycleSelect" style="margin:0">เลือกรอบรายสัปดาห์</label><select id="cycleSelect"></select></div>
+ <section class="dash-hero" id="dashboard">
+  <div class="dash-hero-content"><div class="eyebrow">WELCOME TO THE GUILD</div><h1>DEKDUE GANG</h1><p>จัดการกองกลางแก๊งอย่างมืออาชีพ</p></div>
+  <div class="dash-user">♛ <span id="welcome">ผู้ดูแลระบบ</span></div>
  </section>
- <section class="stats">
-  <div class="stat"><div class="muted">ยอดที่ต้องเก็บทั้งหมด</div><b id="required" class="gold">฿0</b></div>
-  <div class="stat"><div class="muted">ยอดที่ได้รับแล้ว</div><b id="collected" class="green">฿0</b></div>
-  <div class="stat"><div class="muted">สมาชิกที่ส่งครบ</div><b id="paid">0</b></div>
-  <div class="stat"><div class="muted">สมาชิกที่ยังไม่ส่ง</div><b id="unpaid" class="red">0</b></div>
- </section>
- <section class="panel">
-  <div class="toolbar"><h3 class="section-title">รายชื่อสมาชิกและสถานะการชำระเงิน</h3><input id="search" placeholder="⌕ ค้นหาชื่อสมาชิก..."></div>
-  <div class="tablewrap"><table><thead><tr><th>สมาชิก</th><th>ยอดส่ง</th><th>สถานะ</th><th>วันที่บันทึก</th><th id="manageHead">จัดการ</th></tr></thead><tbody id="members"></tbody></table></div>
- </section>
- <div id="adminTools" class="admin-tools hidden">
-  <div class="admin-grid">
-   <section class="panel">
-    <h3 class="section-title">จัดการสมาชิก</h3>
-    <label for="newMember">เพิ่มสมาชิกใหม่</label><div class="toolbar"><input id="newMember" placeholder="ชื่อสมาชิก"><button id="addMember">＋ เพิ่มสมาชิก</button></div>
-   </section>
-   <section class="panel">
-    <h3 class="section-title">ตั้งค่ารอบและยอดเงิน</h3>
-    <label for="amount">ยอดที่ต้องส่งต่อคน (บาท)</label><input id="amount" type="number" min="0" placeholder="เช่น 50000">
-    <label for="newCycleTitle">ชื่อรอบใหม่</label><input id="newCycleTitle" placeholder="เช่น สัปดาห์ที่ 2">
-    <div class="actions"><button id="updateAmount" class="secondary">บันทึกยอดรอบนี้</button><button id="newCycle">✧ เริ่มรอบใหม่</button></div>
-    <hr style="margin:18px 0">
-    <label for="deleteCycleSelect">เลือกรอบที่ต้องการลบ</label><div class="toolbar"><select id="deleteCycleSelect"><option value="">เลือกรอบที่ต้องการลบ</option></select><button id="deleteCycle" class="danger">ลบรอบที่เลือก</button></div>
-   </section>
-   <section class="panel" style="grid-column:1/-1">
-    <h3 class="section-title">บันทึกการชำระเงิน</h3>
-    <div class="toolbar">
-     <div style="flex:1;min-width:180px"><label for="payMember">สมาชิก</label><select id="payMember"></select></div>
-     <div style="flex:1;min-width:180px"><label for="paidAt">วันที่และเวลา</label><input id="paidAt" type="datetime-local"></div>
-     <div class="actions"><button id="markPaid">✓ บันทึกว่าส่งครบ</button><button id="markUnpaid" class="danger">ยกเลิกสถานะ</button></div>
-    </div>
-   </section>
+ <div class="content">
+  <section class="welcome-panel">
+   <div><div class="eyebrow">GUILD TREASURY</div><b>ภาพรวมกองกลาง</b><div class="muted" id="cycleTitle"></div></div>
+   <div class="toolbar"><label for="cycleSelect" style="margin:0">เลือกรอบรายสัปดาห์</label><select id="cycleSelect"></select></div>
+  </section>
+  <section class="stats">
+   <div class="stat"><div class="muted">ยอดที่ต้องเก็บทั้งหมด</div><b id="required" class="gold">฿0</b></div>
+   <div class="stat"><div class="muted">ยอดที่ได้รับแล้ว</div><b id="collected" class="green">฿0</b><div class="muted">สมาชิกที่ส่งครบ <b id="paid">0</b> คน</div></div>
+   <div class="stat"><div class="muted">สมาชิกที่ยังไม่ส่ง</div><b id="unpaid" class="red">0 คน</b></div>
+  </section>
+  <section class="panel member-panel" id="memberPanel">
+   <div class="toolbar"><h3 class="section-title">รายชื่อสมาชิก</h3><input id="search" placeholder="⌕ ค้นหาชื่อสมาชิก..."></div>
+   <div class="tablewrap"><table><thead><tr><th>ลำดับ</th><th>ชื่อสมาชิก</th><th>ยอดที่ต้องส่ง / ยอดที่ส่งแล้ว</th><th>สถานะ</th><th>วันที่บันทึก</th><th id="manageHead">จัดการ</th></tr></thead><tbody id="members"></tbody></table></div>
+  </section>
+  <div id="adminTools" class="admin-tools hidden">
+   <div class="admin-grid">
+    <section class="panel">
+     <h3 class="section-title">เครื่องมือ Admin · จัดการสมาชิก</h3>
+     <label for="newMember">เพิ่มสมาชิกใหม่</label><div class="toolbar"><input id="newMember" placeholder="ชื่อสมาชิก"><button id="addMember">＋ เพิ่มสมาชิก</button></div>
+    </section>
+    <section class="panel">
+     <h3 class="section-title">จัดการรอบและยอดเงิน</h3>
+     <label for="amount">ยอดที่ต้องส่งต่อคน (บาท)</label><input id="amount" type="number" min="0" placeholder="เช่น 50000">
+     <label for="newCycleTitle">ชื่อรอบใหม่</label><input id="newCycleTitle" placeholder="เช่น สัปดาห์ที่ 2">
+     <div class="actions"><button id="updateAmount" class="secondary">บันทึกยอดรอบนี้</button><button id="newCycle">✧ เริ่มรอบใหม่</button></div>
+     <hr style="margin:18px 0">
+     <label for="deleteCycleSelect">เลือกรอบที่ต้องการลบ</label><div class="toolbar"><select id="deleteCycleSelect"><option value="">เลือกรอบที่ต้องการลบ</option></select><button id="deleteCycle" class="danger">ลบรอบที่เลือก</button></div>
+    </section>
+    <section class="panel" style="grid-column:1/-1">
+     <h3 class="section-title">บันทึกการชำระเงิน</h3>
+     <div class="toolbar">
+      <div style="flex:1;min-width:180px"><label for="payMember">สมาชิก</label><select id="payMember"></select></div>
+      <div style="flex:1;min-width:180px"><label for="paidAt">วันที่และเวลา</label><input id="paidAt" type="datetime-local"></div>
+      <div class="actions"><button id="markPaid">✓ บันทึกว่าส่งครบ</button><button id="markUnpaid" class="danger">ยกเลิกสถานะ</button></div>
+     </div>
+    </section>
+   </div>
   </div>
+  <div id="msg" class="toast"></div>
  </div>
- <div id="msg" class="toast"></div>
 </main>
 </div>
 <script src="config.js"></script><script src="app.js"></script>
 <script>
 document.getElementById('togglePassword').addEventListener('click',()=>{const p=document.getElementById('password');p.type=p.type==='password'?'text':'password'});
 document.getElementById('printReport').addEventListener('click',()=>window.print());
-const observer=new MutationObserver(()=>{const app=document.getElementById('app');document.getElementById('printReport').classList.toggle('hidden',app.classList.contains('hidden'))});
+const observer=new MutationObserver(()=>{const app=document.getElementById('app');document.getElementById('printReport').classList.toggle('hidden',app.classList.contains('hidden'));document.getElementById('sidebar').classList.toggle('hidden',app.classList.contains('hidden'));document.querySelector('.head').classList.toggle('hidden',app.classList.contains('hidden'))});
 observer.observe(document.getElementById('app'),{attributes:true,attributeFilter:['class']});
+document.getElementById('sidebar').classList.add('hidden');
 </script>
 </body></html>

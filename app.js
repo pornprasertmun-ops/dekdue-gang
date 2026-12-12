@@ -11,7 +11,8 @@ function render(){
  let q=$('search').value.trim().toLowerCase();
  $('members').innerHTML=(data.members||[])
   .filter(m=>String(m.name||'').toLowerCase().includes(q))
-  .map(m=>`<tr>
+  .map((m,index)=>`<tr>
+   <td>${index+1}</td>
    <td><b>${esc(m.name)}</b></td>
    <td>${money(m.paid_amount)}<div class="muted">จาก ${money(data.selected_cycle?.required_amount)}</div></td>
    <td><span class="pill ${m.is_paid?'ok':''}">${m.is_paid?'ส่งครบแล้ว':'ยังไม่ส่งครบ'}</span></td>
