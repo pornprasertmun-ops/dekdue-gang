@@ -60,6 +60,19 @@ $('markPaid').onclick=async()=>{try{let id=$('payMember').value;if(!id)throw Err
 $('markUnpaid').onclick=async()=>{try{let id=$('payMember').value;if(!id)throw Error('กรุณาเลือกสมาชิก');if(!confirm('ยืนยันยกเลิกสถานะส่งเงิน?'))return;await rpc('api_admin_toggle_payment',{p_token:token,p_cycle_id:cycleId,p_member_id:id,p_mark_paid:false,p_paid_at:null});await load();notice('msg','ยกเลิกสถานะแล้ว')}catch(e){fail(e)}};
 $('updateAmount').onclick=async()=>{try{await rpc('api_admin_update_cycle_amount',{p_token:token,p_cycle_id:cycleId,p_new_amount:Number($('amount').value)});await load();notice('msg','เปลี่ยนยอดเรียบร้อย')}catch(e){fail(e)}};
 $('newCycle').onclick=async()=>{try{let a=Number($('amount').value);if(!confirm('เริ่มรอบใหม่ตามยอดที่กรอกใช่ไหม?'))return;await rpc('api_admin_start_new_cycle',{p_token:token,p_title:$('newCycleTitle').value,p_required_amount:a});$('newCycleTitle').value='';cycleId=null;await load();notice('msg','เริ่มรอบใหม่เรียบร้อย')}catch(e){fail(e)}};
+$('deleteCycle').onclick=async()=>{
+ const selected=(data?.cycles||[]).find(c=>c.id===cycleId);
+ if(!selected){alert('กรุณาเลือกรอบที่ต้องการลบ');return}
+ const ok=confirm(`ยืนยันลบรอบ "${selected.title}" ใช่ไหม?\\n\\nข้อมูลการชำระเงินของรอบนี้จะถูกลบถาวร และไม่สามารถกู้คืนได้\\nระบบจะเลือกรอบล่าสุดที่เหลืออยู่เป็นรอบปัจจุบัน`);
+ if(!ok)return;
+ try{
+  $('deleteCycle').disabled=true;
+  await rpc('api_admin_delete_cycle',{p_token:token,p_cycle_id:cycleId});
+  cycleId=null;
+  await load();
+  notice('msg',`ลบรอบ "${selected.title}" เรียบร้อยแล้ว`);
+ }catch(e){fail(e)}finally{$('deleteCycle').disabled=false}
+};
 $('logout').onclick=async()=>{try{if(token)await rpc('api_logout',{p_token:token})}catch{}token=null;role=null;data=null;show('app',false);show('login',true);show('logout',false);$('password').value=''};
 $('paidAt').value=(()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)})();
 if(!ready)notice('loginMsg','ยังไม่ได้ใส่ค่า Supabase กรุณาทำตาม README ก่อนใช้งาน');
