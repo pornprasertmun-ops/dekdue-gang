@@ -10,7 +10,7 @@
 :root{color-scheme:dark;--bg:#080510;--panel:rgba(13,9,25,.88);--panel2:rgba(22,13,39,.82);--line:rgba(190,125,255,.27);--purple:#b45cff;--purple2:#792bdb;--pink:#ed5cff;--muted:#b7a9c9;--green:#39e6a2;--red:#ff547b;--shadow:0 0 24px rgba(157,65,255,.16),inset 0 0 22px rgba(145,59,255,.045)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:#080510;color:#f8f1ff;font:15px 'Prompt',system-ui,sans-serif;background-image:linear-gradient(90deg,rgba(7,4,14,.90),rgba(8,4,17,.74)),url('gothic-background.jpg');background-size:cover;background-position:center top;background-attachment:fixed}
+body{margin:0;min-height:100vh;background:#080510;color:#f8f1ff;font:15px 'Prompt',system-ui,sans-serif;background-image:linear-gradient(90deg,rgba(7,4,14,.16),rgba(8,4,17,.30)),url('gothic-background.jpg');background-size:cover;background-position:center center;background-attachment:fixed}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 12%,rgba(162,57,255,.16),transparent 38%),radial-gradient(ellipse at 5% 75%,rgba(116,32,211,.12),transparent 35%);z-index:-1}
 button,input,select{font:inherit}
 button{border:1px solid rgba(216,151,255,.48);border-radius:12px;background:linear-gradient(135deg,#9a36ed,#5a18a9);color:white;padding:10px 16px;font-weight:600;cursor:pointer;box-shadow:0 0 16px rgba(160,62,255,.25);transition:.18s}
@@ -32,7 +32,7 @@ h3{font-size:17px;margin-bottom:14px}
 .brand-logo{width:clamp(145px,19vw,235px);height:auto;max-height:82px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(176,75,255,.65))}
 .sub,.muted{color:var(--muted);font-size:12px}
 .head-right{display:flex;align-items:center;gap:10px}
-.login{max-width:510px;min-height:520px;margin:5vh auto 0;padding:34px 38px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(13,7,25,.94),rgba(28,11,47,.88));border:1px solid rgba(194,126,255,.55);border-radius:25px;box-shadow:0 0 0 1px rgba(143,67,226,.15),0 0 50px rgba(141,43,255,.28),inset 0 0 35px rgba(152,58,255,.1);backdrop-filter:blur(16px)}
+.login{width:min(510px,100%);max-width:510px;min-height:520px;margin:5vh auto 0;padding:34px 38px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(13,7,25,.94),rgba(28,11,47,.88));border:1px solid rgba(194,126,255,.55);border-radius:25px;box-shadow:0 0 0 1px rgba(143,67,226,.15),0 0 50px rgba(141,43,255,.28),inset 0 0 35px rgba(152,58,255,.1);backdrop-filter:blur(16px)}
 .login:before,.panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,rgba(214,160,255,.09),transparent 24%,transparent 76%,rgba(176,83,255,.08))}
 .login .brand-logo{width:min(330px,90%);max-height:150px;margin:0 auto 10px}
 .login-art{font-size:12px;letter-spacing:.28em;color:#c98cff;text-shadow:0 0 12px #a94cff;margin:2px 0 20px}
@@ -83,9 +83,15 @@ hr{border:0;border-top:1px solid rgba(180,125,226,.2)}
 .admin-tools h3{color:#e9d5ff}
 .admin-tools .toolbar .actions{align-items:end}
 .login-foot{margin-top:30px;color:#a58bbd;font-size:11px}
-#adminName{display:none}
-@media(max-width:900px){.wrap{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-grid{grid-template-columns:1fr}.head{padding:12px}.brand-logo{width:165px}}
-@media(max-width:560px){body{background-attachment:scroll;background-position:35% top}.wrap{padding:9px}.head{align-items:flex-start;flex-wrap:wrap}.brand-logo{width:145px}.head-right{width:100%;justify-content:flex-end}.login{margin:3vh 3px 0;padding:25px 20px;min-height:0}.login .brand-logo{width:245px}.welcome-panel{align-items:flex-start;flex-direction:column}.welcome-panel .toolbar{width:100%}#cycleSelect{max-width:none}.stats{gap:9px}.stat{padding:14px;min-height:102px}.stat b{font-size:21px}.panel{padding:14px}.toolbar{align-items:stretch}.toolbar>input,.toolbar>select{max-width:none!important}.actions{width:100%}.actions button{flex:1}.admin-grid .toolbar>div{width:100%}}
+/* Login layout: keep the fantasy character visible on the left */
+.wrap:has(#login:not(.hidden)){min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:28px clamp(24px,7vw,110px)}
+.wrap:has(#login:not(.hidden)) .head{display:none}
+.wrap:has(#login:not(.hidden)) #login{margin:0;flex:0 1 510px}
+#adminName{display:block}
+#adminName{margin:0 0 8px;padding:13px 14px}
+@media(max-width:900px)
+{.wrap{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-grid{grid-template-columns:1fr}.head{padding:12px}.brand-logo{width:165px}}
+@media(max-width:560px){.wrap:has(#login:not(.hidden)){align-items:center;justify-content:center;padding:18px 12px}body{background-attachment:scroll;background-position:35% center}.wrap{padding:9px}.head{align-items:flex-start;flex-wrap:wrap}.brand-logo{width:145px}.head-right{width:100%;justify-content:flex-end}.login{margin:3vh 3px 0;padding:25px 20px;min-height:0}.login .brand-logo{width:245px}.welcome-panel{align-items:flex-start;flex-direction:column}.welcome-panel .toolbar{width:100%}#cycleSelect{max-width:none}.stats{gap:9px}.stat{padding:14px;min-height:102px}.stat b{font-size:21px}.panel{padding:14px}.toolbar{align-items:stretch}.toolbar>input,.toolbar>select{max-width:none!important}.actions{width:100%}.actions button{flex:1}.admin-grid .toolbar>div{width:100%}}
 @media print{body{background:#fff!important;color:#111!important}.wrap{width:100%;padding:0}.head,#login,#adminTools,#logout,.welcome-panel select,.actions,#search{display:none!important}.panel,.stat{background:#fff!important;color:#111!important;box-shadow:none!important;border:1px solid #bbb!important;break-inside:avoid}.muted,th{color:#444!important}th,td{border-color:#ddd!important}#app{display:block!important}.stats{grid-template-columns:repeat(4,1fr)}.stat b{color:#111!important}table{min-width:0!important;color:#111!important}.pill{color:#111!important;background:#eee!important;border:1px solid #aaa!important}}
 </style>
 </head>
@@ -99,7 +105,8 @@ hr{border:0;border-top:1px solid rgba(180,125,226,.2)}
  <img class="brand-logo" src="dekdue-gang-logo.png" alt="DEKDUE GANG">
  <div class="login-art">DARK FANTASY · GOTHIC REALM</div>
  <h2>เข้าสู่ระบบ</h2><p>ยินดีต้อนรับสู่ DEKDUE GANG</p>
- <input id="adminName" type="hidden" value="Admin">
+ <label for="adminName">ประเภทบัญชี</label>
+ <select id="adminName" autocomplete="off"><option value="Member">Member</option><option value="Admin">Admin</option></select>
  <label for="password">รหัสผ่าน</label>
  <div class="password-wrap"><input id="password" type="password" placeholder="กรอกรหัสผ่านของคุณ" autocomplete="current-password"><button id="togglePassword" type="button" aria-label="แสดงหรือซ่อนรหัสผ่าน">◉</button></div>
  <button id="loginBtn" type="button">✧ เข้าสู่ระบบ ✧</button>
